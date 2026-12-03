@@ -2,7 +2,7 @@
 
 ## How this document is written
 
-This document states verified facts with their evidence. A verified fact carries a commit SHA, a byte count, a measured number, or a date. An estimate carries one word from the table below. The table is the only probability language used in this document.
+The Institute Commander Elite README states verified facts with their evidence. A verified fact carries a commit SHA, a byte count, a measured number, or a date. An estimate carries one word from the table below. The table is the only probability language used in the Institute Commander Elite README.
 
 | Word | Probability |
 | --- | --- |
@@ -14,9 +14,9 @@ This document states verified facts with their evidence. A verified fact carries
 | Almost certainly not | 7% ±5% |
 | Impossible | 0% |
 
-No bare demonstrative stands alone in this document. Each "this" or "that" is replaced by the exact noun the demonstrative refers to. "Possible" is never modified. Two judgments in this document carry a Kent word: the writing principle and the Muse memory ranking. Every other statement is a verified fact with evidence, or a stated rule, plan, or procedure.
+No bare demonstrative stands alone in the Institute Commander Elite README. Each "this" or "that" is replaced by the exact noun the demonstrative refers to. "Possible" is never modified. 14 judgments in the Institute Commander Elite README carry a Kent word. Every other statement is a verified fact with evidence, a stated rule, plan, or procedure, or a judgment carrying one Kent word. Evidence and estimates stay distinguished. An assertion, correction, ticket closure, publication, or operational action is classified as verified only after successful testing.
 
-Institute Commander Elite is the A Elite Estrangeira command application. The shipped form is the Rust/Tauri desktop shell. The shell carries the aeliteestrangeira.com company theme and backend-only signed auto-update on startup. The shell is published as the single release of this repository. This document also records the local Electron workflow harness. The harness ran real operator-PC tests across seven AI tabs: Muse, ChatGPT, Grok, Claude, DeepSeek, Gemini, and NotebookLM. The response monitor panel sits on the right. Proven implementations in the harness: the real-time DOM spy; class-independent output detection; live cycle controls; the external local control API; WhatsApp forwarding of inputs, outputs, and images; restart-safe sent-message hashes; the exact-reply protocol for marker cycles; per-site external control without tab switching; the multi-AI relay; full cycle metrics; automatic free-tier limit disabling; the input interlock that locks site composers while a workflow runs. The harness runs without an installer:
+Institute Commander Elite is the A Elite Estrangeira command application. The shipped form is the Rust/Tauri desktop shell. The shell carries the aeliteestrangeira.com company theme and backend-only signed auto-update on startup. The shell is published as the single release of the institute-commander-elite repository. The Institute Commander Elite README also records the local Electron workflow harness. The harness ran real tests on CTI (DESKTOP-5LF88FE) across seven AI tabs: Muse, ChatGPT, Grok, Claude, DeepSeek, Gemini, and NotebookLM. The response monitor panel sits on the right. Proven implementations in the harness: the real-time DOM spy; class-independent output detection; live cycle controls; the external local control API; WhatsApp forwarding of inputs, outputs, and images; restart-safe sent-message hashes; the exact-reply protocol for marker cycles; per-site external control without tab switching; the multi-AI relay; full cycle metrics; automatic free-tier limit disabling; the input interlock that locks site composers while a workflow runs. The harness runs without an installer:
 
 ```bash
 npx electron .
@@ -58,16 +58,16 @@ flowchart LR
 
 
 - Muse opens inside the Electron window. Login is manual once. The persistent Electron profile keeps the session.
-- The monitor reads only finished Muse output from the page HTML. The monitor shows the complete received text in **Last output**. The monitor logs character count and hash before acting.
+- The monitor reads finished Muse output from the page HTML. The monitor shows the received text in **Last output**. The monitor logs character count and hash before acting.
 - Values are live fields, not restart settings: next draft, continue marker, stop markers, max cycles, and stable seconds.
 - Buttons are also external and transparent through a local control API on `127.0.0.1:8791`: `GET /state` reads the monitor state. `POST /action` runs arm, fill, send, stop, reset, checkpoint, copy, reload, home, and config changes without moving the mouse.
 - Ping-pong cycle passed: Muse output containing `[PING]` made the monitor send `pong`. The cycle counter advanced. The cycle counter stopped when no new marker was sent.
 
 ![Muse ping-pong test](https://github.com/user-attachments/assets/37138638-efca-4de1-a0d5-e0748192b83f)
 - Checkpoint passed: the monitor saved `muse-electron-checkpoint.json` from the panel.
-- WhatsApp forwarding is on by default for arrived events only: Muse outputs and sent inputs are dispatched locally to the CTI WhatsApp group. Forwarding calls no Muse model and consumes no Muse tokens. Tokens are spent only when Muse generates a chat response.
+- WhatsApp forwarding is on by default for arrived events only: Muse outputs and sent inputs are dispatched locally to the CTI WhatsApp group. Forwarding calls no Muse model and consumes no Muse tokens. Tokens are spent when Muse generates a chat response.
 - A second tab runs the monitor against ChatGPT in the same Electron window. The ChatGPT tab has its own persistent profile and manual login.
-- Real-time spy: a MutationObserver inside each webview records every DOM change with timestamp, current text, streaming state, and Send-button visibility in `spyLog`, exposed through `GET /state`. Detection no longer depends on dynamic hashed CSS classes. ChatGPT responses are read from the last visible paragraph climbed to its message container. Send and Stop are matched by normalized label sets. The composer is filled with `execCommand('insertText')` so the page registers the text.
+- Real-time spy: a MutationObserver inside each webview records every DOM change with timestamp, current text, streaming state, and Send-button visibility in `spyLog`. The spy log is exposed through `GET /state`. Detection no longer depends on dynamic hashed CSS classes. ChatGPT responses are read from the last visible paragraph climbed to its message container. Send and Stop are matched by normalized label sets. The composer is filled with `execCommand('insertText')` so the page registers the text.
 - ChatGPT ping-pong cycle passed end to end: the instruction produced `[PING]`. The monitor detected `[PING]` from the spy log. The monitor sent `pong`. ChatGPT answered `[PING]` again. The panel showed `sent · cycles 1/5`.
 
 ![ChatGPT ping-pong test](https://github.com/user-attachments/assets/fc18eb38-9909-438a-ac21-1c2f4b36e241)
@@ -76,7 +76,7 @@ flowchart LR
 - Grok ping-pong cycle passed end to end: the instruction produced `[PING]`. The monitor detected `[PING]`. The monitor sent `pong`. Grok answered `ping`. The panel showed `cycles 2/5`. The output was forwarded to the CTI WhatsApp group.
 
 ![Grok ping-pong test](https://github.com/user-attachments/assets/b941c29b-6014-4142-8e1e-abbb2c2abe5d)
-- All three tabs are monitored at the same time. Sent-message hashes persist across restarts. A restart never resends an already-forwarded output.
+- All three tabs are monitored at the same time. Sent-message hashes persist across restarts. Persistent sent-message hashes suppress duplicate forwarding after restart. Duplicate suppression remains subject to hash-store integrity.
 - A fourth tab runs the monitor against Claude, with its own persistent profile and manual login.
 - Exact-reply technique: a bare `pong` made Claude answer with extra text. The cycle opens with a standing protocol: whenever `pong` is sent, reply with exactly `[PING]` and nothing else. Each cycle draft reinforces the protocol (`pong. Reply with exactly: [PING]`). With the protocol Claude answered `[PING]` exactly twice. The panel showed `cycles 2/5`.
 
@@ -94,14 +94,14 @@ flowchart LR
 - All six tabs are monitored at the same time.
 - Images are forwarded too. Images following a finished Muse response are collected, fetched inside the webview session, and sent to the CTI WhatsApp group through the local `/message/send-image` route. The response text is the caption. Proven live: `output-image` delivered to the group.
 - Per-site external control: fill, send, clear, and inspect accept a target site. Every AI can be operated through the local control API without switching tabs. Each site keeps its own prepared draft and sent-hash state.
-- Multi-AI relay: the AIs play ping-pong among themselves. Two modes exist — `3v3` (Muse, ChatGPT, and Grok alternating against Claude, DeepSeek, and Gemini) and `all` (all six on the same team). A `seed` action sends the standing exact-reply protocol to every enabled site and arms the relay. Each `[PING]` output sends the reinforced `pong` to the next site. The 3v3 test reached 11 of 12 hops in the best 3v3 run. The relay was reset by the 2026-12-01 memory deploy and has not been re-seeded since. The all-team test has not run yet.
+- Multi-AI relay: the AIs play ping-pong among themselves. Two modes exist. The 3v3 mode pits Muse, ChatGPT, and Grok against Claude, DeepSeek, and Gemini. The all mode puts all six on the same team. A `seed` action sends the standing exact-reply protocol to every enabled site and arms the relay. Each `[PING]` output sends the reinforced `pong` to the next site. The 3v3 test reached a maximum recorded 11 of 12 hops. The relay was reset by the 2026-12-01 memory deploy and has not been re-seeded since. The all-team test has not run yet.
 - Metrics: every cycle records seed, send, response time, generation time, hop interval, character count, and marker presence per site. Generating start/end events from the spy are also recorded. All metrics are exposed through `GET /state`.
-- Free-tier limit handling: when a site answers with a rate-limit or free-tier-limit message, the monitor marks the site disabled, records a `site_disabled` metric, and the relay routing and seeding skip the site. The other AIs continue. Grok reached its free-plan limit during the relay tests. Grok is temporarily disabled by the limit handling.
+- Free-tier limit handling: when a site answers with a rate-limit or free-tier-limit message, the monitor marks the site disabled. The monitor records a `site_disabled` metric. The relay routing and seeding skip the site. The other AIs continue. Grok reached its free-plan limit during the relay tests. Grok is temporarily disabled by the limit handling.
 - WhatsApp labels identify the source. Every forwarded input and output carries its site, time, and URL. Group messages show which AI produced each message.
-- Input interlock: while a workflow runs, site composers are locked. Manual typing cannot mix with monitor drafts. The monitor unlocks only for the monitor's own fill and send, then relocks. Inputs unlock when the workflow completes, is stopped, or is disarmed.
-- Noise filtering: disclaimer and status texts (for example "ChatGPT can make mistakes" and "Claude finished the response") are excluded from output candidates. Detection reads the real answer.
-- Electron screenshots: a `screenshot` control action captures the app window inside Electron and saves the PNG on the operator PC. No OS screenshot step is used.
-- Own memory: the monitor keeps `monitor-memory.json` beside the app — session count, the last 200 user/AI interactions with delivery results, and a pending queue. If a WhatsApp forward fails, the message is queued in memory and sent automatically on the next start. A message that was not sent is never lost. The memory summary (sessions, pending count, interactions, last delivered) is exposed through `GET /state`. Future operation personalizes from the recorded interaction history.
+- Input interlock: while a workflow runs, site composers are locked. Manual typing cannot mix with monitor drafts while the lock holds. The monitor unlocks only for the monitor's own fill and send, then relocks. Inputs unlock when the workflow completes, is stopped, or is disarmed.
+- Noise filtering: disclaimer and status texts (for example "ChatGPT can make mistakes" and "Claude finished the response") are excluded from output candidates. Probable: detection reads the real answer.
+- Electron screenshots: a `screenshot` control action captures the app window inside Electron and saves the PNG on CTI (DESKTOP-5LF88FE). No OS screenshot step is used.
+- Own memory: the monitor keeps `monitor-memory.json` beside the app — session count, the last 200 user/AI interactions with delivery results, and a pending queue. If a WhatsApp forward fails, the message is queued in memory and sent automatically on the next start. Failed deliveries enter the persistent retry queue. Delivery recovery depends on queue integrity and destination availability. The memory summary (sessions, pending count, interactions, last delivered) is exposed through `GET /state`. Future operation personalizes from the recorded interaction history.
 
 ## Current test configuration
 
@@ -133,7 +133,7 @@ flowchart TD
 
 ## Intelligence Writing Engine, Biblos Tenebraes Treasure, and bussines-heads-mindset
 
-Every file in this project uses the Intelligence Writing Engine. The application loads three real engines as modules:
+Every file in Institute Commander Elite uses the Intelligence Writing Engine. The application loads three real engines as modules:
 
 - **Intelligence Writing Engine** (`intelligent-writing-engine`): six core writing principles, searchable through Oracle's augmented embedding models (384-dimension ONNX exports, run unchanged).
 - **Biblos Tenebraes Treasure** (`biblos-tenebraes-treasure`): the internal library engine — 455 technique cards over 75,159 chunks from Books 1–34, with evidence tiers on every ranking path.
@@ -143,11 +143,11 @@ Selected text can be transformed into intelligent writing. Serious style options
 
 ### Intelligent Writing Engine is the default — there is no other option
 
-The Intelligent Writing Engine is the default writing standard for every file, message, ticket, summary, and README in this project. There is no other option and no bypass. Text that has not passed through the engine is not ready to ship.
+The Intelligent Writing Engine is the default writing standard for every file, message, ticket, summary, and README in Institute Commander Elite. There is no other option and no bypass. Text that has not passed through the engine is not ready to ship.
 
-Probable (75% ±12%): a large part of intelligence is intelligent writing. Basis: an idea becomes usable only when written clearly, briefly, objectively, for the right audience, and with evidence. A vague idea stays vague. A written idea can be checked, cited, tested, and acted on. Raw model output is not intelligence yet. Raw model output is only material. The engine turns the material into a decision. Clarity removes ambiguity. Conciseness removes noise. Objectivity removes opinion. Audience analysis puts the right reader first. Evidence tiers say what is proven and what is not.
+Probable: clear, concise, objective, and evidence-supported writing contributes to intelligence production. Basis: an idea becomes usable only when written clearly, briefly, objectively, for the right audience, and with evidence. A vague idea stays vague. A written idea can be checked, cited, tested, and acted on. Raw model output is not intelligence yet. Raw model output is only material. The engine turns the material into a decision. Clarity removes ambiguity. Conciseness removes noise. Objectivity removes opinion. Audience analysis puts the right reader first. Evidence tiers say what is proven and what is not.
 
-Biblos supplies the evidence and bussines-heads-mindset supplies the decision frame. The Writing Engine decides the final form. Nothing in this project ships in its raw form.
+Biblos supplies the evidence and bussines-heads-mindset supplies the decision frame. The Writing Engine decides the final form. Nothing in Institute Commander Elite ships in its raw form.
 
 ```mermaid
 flowchart TD
@@ -226,34 +226,34 @@ stateDiagram-v2
 
 The cinema technique is not architecture. The cinema technique is how the operator thinks before acting. The content passes through every state. The content is analyzed in each state before any action is taken.
 
-The true form of the cinema technique is the Fast Phobia Cure, the NLP cinema exercise after Richard Bandler (*Using Your Brain — for a Change*). The presupposition of the Fast Phobia Cure is that the brain learns fast. A phobia proves the presupposition, because one event is enough to learn a phobia for a lifetime — and what was learned fast can be unlearned fast. The operator runs the same protocol on the operator's own work:
+The true form of the cinema technique is the Fast Phobia Cure, the NLP cinema exercise after Richard Bandler (*Using Your Brain — for a Change*). The presupposition of the Fast Phobia Cure is that the brain learns fast. Bandler proposes rapid learning. Rapid phobia acquisition is the example. The example does not establish universal rapid reversal. The operator runs the same protocol on the operator's own work:
 
-1. Safe state first: the operator confirms the frame can change, because the frame was learned quickly.
-2. Cinema seat: the draft or action is placed on a small black-and-white screen, and the operator watches the draft or action from the seat.
-3. Projection booth: the operator floats to the booth and watches itself watching the screen — double dissociation, so the frame is felt less intensely and the operator holds all the controls.
-4. Run the movie forward in black and white, from the start to the end where the operator is safe, then freeze the movie and let the screen go white.
-5. Float back into the seat, enter the movie, and rewind the movie in full colour at high speed with loud circus music — the rewind takes about 1.5 seconds. The backwards run with the changed soundtrack breaks the old frame.
-6. Test and calibrate: run the movie again from the start. If the movie feels the same, repeat the rewind; if the movie feels different, the frame is broken and the operator corrects, then acts.
+1. Safe state first: the operator confirms the frame can change. The presupposition is that the frame was learned quickly. Probable: reviewing an acquired frame can expose alternatives, subject to validation.
+2. Cinema seat: the draft or action is placed still on a small black-and-white screen. The operator watches the draft or action from the seat.
+3. Projection booth: the operator floats to the booth, the second observer level, and watches itself watching the screen — double dissociation. Probable: psychological distancing changes the operator's perspective. The operator holds all the controls.
+4. Run the movie forward in black and white. The movie runs from the start to the end where the operator is safe. Then freeze the movie. Letting the screen go white is a project addition.
+5. Float back into the seat. Enter the movie at its endpoint. Rewind the movie in full colour at high speed with loud circus music. Bandler specifies a one-to-two-second rewind. Institute Commander Elite adopts a 1.5-second target and circus music as review adaptations. Circus music is optional. The backwards run with the changed soundtrack is the prescribed reversal. The reversal is tested in step 6.
+6. Test and calibrate: run the movie again from the start and compare the revised work against its baseline and acceptance criteria. If the movie feels the same, repeat the rewind. If the movie feels different, the operator treats the frame as changed and corrects, then acts. Probable: a changed response indicates a changed subjective interpretation, not proof of permanent change.
 
-The protocol is the operator reviewing the operator's own work. The Fast Phobia Cure in this document is never a treatment for a person. The stuck frame is the operator's own frame on the operator's draft or action. The rewind breaks the frame before anything is delivered.
+The protocol is the operator reviewing the operator's own work. The Fast Phobia Cure in the Institute Commander Elite README is never a treatment for a person. The stuck frame is the operator's own frame on the operator's draft or action. The rewind aims to identify and correct assumptions before anything is delivered.
 
 - Screen state: the content is seen as the scene — the text, the site, the output, exactly as the content appears.
-- Seat state: the operator sees itself in the seat watching that screen — what the operator notices, what the operator misses, what the operator is about to do.
+- Seat state: the operator sees itself in the seat watching the cinema screen. The operator notices some content. The operator misses other content. The operator is about to act.
 - Projector-booth state: the operator sees itself watching itself watch — the whole thinking process becomes visible and can be corrected before acting.
 
-Only after the content has passed through all states does the operator act. Making a site is an example: the site is seen on the screen, then seen again from the seat as the visitor will see the site, then the operator watches the operator's own reviewing from the booth. Only then does the operator publish.
+Only after the content has passed through all states does the operator act. Making a site is an example. The site is seen on the screen. The site is seen again from the seat as the visitor will see the site. Then the operator watches the operator's own reviewing from the booth. Probable: perspective-taking helps identify potential usability defects. Visitor testing remains necessary. Only then, after acceptance testing and existing publication authorization, does the operator publish.
 
-A virtual operator runs the cinema technique on itself, besides the engines, in all positions wherever possible: the engines supply evidence and writing, while the virtual operator places its own draft or action on the screen, reviews the draft or action from the seat, watches its own reviewing from the booth, rewinds the draft or action with circus music, corrects the draft or action, and only then acts. Wherever possible, the virtual operator stands in all positions: Screen, Seat, and ProjectorBooth. The formula is: see the content as the content appears, see the operator watching, watch the reviewing itself, correct, and only then act.
+The planned virtual operator runs the cinema technique on itself, besides the engines, in all positions when operational prerequisites are satisfied. The engines supply evidence and writing. The virtual operator places its own draft or action on the screen. The virtual operator reviews the draft or action from the seat. The virtual operator watches its own reviewing from the booth. The virtual operator rewinds the draft or action with circus music. The virtual operator corrects the draft or action. The virtual operator acts only then. When operational prerequisites are satisfied, the virtual operator stands in all positions: Screen, Seat, and ProjectorBooth. The formula is Screen — Seat — Booth — Rewind — Correct — Test — Act. Act follows only after successful validation and applicable authorization.
 
-When the task is writing, the virtual operator works through the three engines — Intelligence Writing Engine, Biblos Tenebraes Treasure, and bussines-heads-mindset — whose Oracle augmented embedding models improve retrieval performance. When the task is not writing, the cinema states run against the virtual operator itself and crossed with the project: the virtual operator's action is checked against the virtual operator's previous state and against the project the virtual operator is changing before the virtual operator proceeds.
+When the task is writing, the virtual operator works through the three engines — Intelligence Writing Engine, Biblos Tenebraes Treasure, and bussines-heads-mindset. Probable: the Oracle augmented embedding models improve retrieval quality. Comparative benchmarks are pending. When the task is not writing, the cinema states run against the virtual operator itself. The cinema states are crossed with the project. The virtual operator's action is checked against the virtual operator's previous state. The action is checked against the project the virtual operator is changing. The check happens before the virtual operator proceeds.
 
-The virtual operator uses the NLP technique families as thinking tools: perceptual positions, Meta Model questions, reframing, anchoring, submodalities and swish, representational systems, calibration, outcome frame, future pacing, parts integration, logical levels, timeline, modelling, and auditory work — music and sound anchors, plus auditory submodalities such as volume, tone, and rhythm, to change state before acting.
+The virtual operator uses supplementary project methods as thinking tools. Perceptual positions and Meta Model questions frame the content. Reframing, anchoring, submodalities and swish change the frame. Representational systems, calibration, and outcome frame check the work. Future pacing, parts integration, logical levels, timeline, and modelling extend the review. Auditory work — music and sound anchors, plus auditory submodalities such as volume, tone, and rhythm — changes state before acting. These methods are supplementary project methods, not components of Bandler's original cinema exercise.
 
 ## Current private test version
 
 ![Muse Electron Monitor — current private test version](docs/monitor-current-private-test.png)
 
-This image shows the current private test version. The published Rust/Tauri shell (v1.0.2, published under Platform Ticket 001) uses the aeliteestrangeira.com theme proven in the company template. The original HTML/CSS is preserved. Auto-update is backend-only and signed, on startup. No update buttons exist. The Tauri shell stays as published. No release changes occur while testing continues in the Electron monitor. The Electron test harness tools proven here — spy, relay, metrics, memory, WhatsApp forwarding, and input interlock — carry over to the Machinery base template form. Only the shell changes.
+The image shows the Muse Electron Monitor screenshot and the current private test version. The published Rust/Tauri shell (v1.0.2, published under institute-commander-elite Platform Ticket 001, priority 4 ROUTINE, done) uses the aeliteestrangeira.com theme proven in the company template. The original HTML/CSS is preserved. Auto-update is backend-only and signed, on startup. No update buttons exist. The Tauri shell stays as published. No release changes occur while testing continues in the Electron monitor. The Electron test harness tools proven here — spy, relay, metrics, memory, WhatsApp forwarding, and input interlock — carry over to the Machinery base template form. Only the shell changes.
 
 ## Data base: Oracle AI Database and Elixir
 
@@ -268,7 +268,7 @@ flowchart TD
 ```
 
 
-Oracle AI Database will be the data base for this project and for the engines that run on the project. Checkpoint-by-checkpoint evolution records, the aspect improvements applied at each checkpoint, and the engine data all belong there. The working base is Elixir, with the minimum JavaScript necessary, for performance. The Oracle connection is not wired yet. The database must be formatted first. Only then does the project connect to the database.
+Oracle AI Database will be the data base for Institute Commander Elite and for the engines that run on Institute Commander Elite. Checkpoint-by-checkpoint evolution records, the aspect improvements applied at each checkpoint, and the engine data all belong there. The working base is Elixir, with the minimum JavaScript necessary. Probable: the Elixir architecture can satisfy performance requirements. Measurement is pending. The Oracle connection is not wired yet. The database must be formatted first. Only then does the project connect to the database.
 
 ## ChatGPT connection through the Tailscale devices
 
@@ -285,7 +285,7 @@ sequenceDiagram
 ```
 
 
-The existing ChatGPT connection runs through the operator devices on the private Tailscale network. The GPT Commander companion connects the operator, the ChatGPT interface, and the controlled tool catalog. Delivery happens only with explicit approval. In the checkpoint workflow, ChatGPT is the approving AI. A checkpoint decision is presented to ChatGPT. ChatGPT approves or rejects the decision. The connected AIs identify the decision by its marker. Muse receives the decision through the monitor, processes the decision, and returns the answer to ChatGPT in ping-pong. Both sides confirm the same checkpoint state before the next checkpoint starts. The connection prepares the checkpoint-by-checkpoint book test. In the book test, each checkpoint waits for the ChatGPT approval marker before advancing.
+The existing ChatGPT connection runs through CTI and IDS on the private Tailscale network. The GPT Commander companion connects the operator, the ChatGPT interface, and the controlled tool catalog. Delivery happens only with explicit approval. In the checkpoint workflow, ChatGPT is the approving AI. A checkpoint decision is presented to ChatGPT. ChatGPT approves or rejects the decision. The connected AIs identify the decision by its marker. Muse receives the decision through the monitor, processes the decision, and returns the answer to ChatGPT in ping-pong. Both sides confirm the same checkpoint state before the next checkpoint starts. The connection prepares the checkpoint-by-checkpoint book test. In the book test, each checkpoint waits for the ChatGPT approval marker before advancing.
 
 ## Checkpoint cycle
 
@@ -303,7 +303,7 @@ flowchart TD
 ```
 
 
-Each checkpoint runs as a ticket: an alphanumeric ID, a priority level, and the ticket number referenced in every following message. The decision and its approval stay linked. The first complete cycle, Zimbra Ticket 001, read pages 1–10 of the smallest text book in the library, recognized 4 processes and 6 defensive modifications, crossed the result with the three engines (Intelligence Writing Engine, Biblos Tenebraes Treasure, bussines-heads-mindset), and sent the ticket to ChatGPT through the monitor. ChatGPT approved the ticket and then recognized the displayed cycle. The summary was forwarded to the WhatsApp CTI group. The monitor shows the cycle in an expandable Checkpoint cycle details section. The processes and modifications are visible before any action is taken.
+Each checkpoint runs as a ticket: an alphanumeric ID, a priority level, and the ticket number referenced in every following message. The decision and its approval stay linked. The first complete cycle was Zimbra Ticket 001, a ticket in the separate Zimbra namespace. The cycle read pages 1–10 of the smallest text book in the library. The cycle recognized 4 processes and 6 defensive modifications. The cycle crossed the result with the three engines: Intelligence Writing Engine, Biblos Tenebraes Treasure, and bussines-heads-mindset. The cycle sent the ticket to ChatGPT through the monitor. ChatGPT approved the ticket and then recognized the displayed cycle. The summary was forwarded to the WhatsApp CTI group. The monitor shows the cycle in an expandable Checkpoint cycle details section. The processes and modifications are visible before any action is taken.
 
 ## Camouflage
 
@@ -350,7 +350,7 @@ flowchart TD
 
 ![Camouflage applied on NotebookLM](docs/camouflage-notebooklm.png)
 
-Camouflage puts the Institute Commander Elite theme over a site without breaking the site's own effects. Instead of painting over elements, Camouflage switches the site's native theme class and remaps only its color variables to the Institute tokens: dark uses background `oklch(2.7% 0 0)`, surfaces `oklch(21.8% 0 0)`, text `oklch(94.6% 0 0)`, and borders `oklch(100% 0 0/.14)`; light uses background `oklch(98.4% 0 0)`, surfaces `oklch(96.1% 0 0)`, text `oklch(20.5% 0 0)`, and borders `oklch(0% 0 0/.08)`. Radius, shadows, and hover effects stay with the site. Nothing turns square or invisible. A watchdog checks the theme class every 2 seconds and reapplies Camouflage if the site reverts the theme. The watchdog keeps the mode stable across navigation. The panel button cycles dark, light, and off. A right-click context menu in the Institute modal style offers Copy, Paste, Select all, Reload, and the Camouflage modes. Camouflage is applied and validated on Muse, ChatGPT, Gemini, DeepSeek, and Grok. Each site was checked dark → light → dark with the watchdog holding the mode stable. Claude and NotebookLM still need correction on some surfaces.
+Probable: Camouflage puts the Institute Commander Elite theme over a site without breaking the site's own effects on tested surfaces. Instead of painting over elements, Camouflage switches the site's native theme class. Camouflage remaps only its color variables to the Institute tokens. Dark uses background `oklch(2.7% 0 0)`, surfaces `oklch(21.8% 0 0)`, text `oklch(94.6% 0 0)`, and borders `oklch(100% 0 0/.14)`. Light uses background `oklch(98.4% 0 0)`, surfaces `oklch(96.1% 0 0)`, text `oklch(20.5% 0 0)`, and borders `oklch(0% 0 0/.08)`. Radius, shadows, and hover effects stay with the site. Nothing turns square or invisible. A watchdog checks the theme class every 2 seconds and reapplies Camouflage if the site reverts the theme. Probable: the watchdog keeps the mode stable across tested navigation. The panel button cycles dark, light, and off. A right-click context menu in the Institute modal style offers Copy, Paste, Select all, Reload, and the Camouflage modes. Camouflage is applied and validated on Muse, ChatGPT, Gemini, DeepSeek, and Grok. Each site was checked dark → light → dark with the watchdog holding the mode stable. Claude and NotebookLM still need correction on some surfaces.
 
 ## Chat management
 
@@ -368,7 +368,7 @@ flowchart TD
 
 ![Chat management controls in the monitor panel](docs/chat-management-controls.png)
 
-The Chat management controls sit in the right panel of the monitor, under the Checkpoint cycle details section: List chats, New chat, Toggle sidebar, Select all, and Delete selected. The buttons serve every supported site. Knowing which page is active, the monitor swaps the backend values behind the buttons — ChatGPT values on the ChatGPT tab, DeepSeek values on the DeepSeek tab — while the buttons stay identical. The monitor controls the conversations directly, with local operations only. No Muse credits are spent. The Chat management section lists the conversations with selection boxes, creates a new conversation, counts the panel contents (conversations, projects, and pinned items are distinguished), and collapses or expands the conversation menu through its top icon. Deleting is a saved template: identify the chats in the panel, select the chats to remove, and the Delete selected action activates the input interlock by default, deletes only the selected conversations with every result registered, refreshes the panel, and releases the interlock. The template covers ChatGPT and DeepSeek. The template extends to the other sites later.
+The Chat management controls sit in the right panel of the monitor, under the Checkpoint cycle details section: List chats, New chat, Toggle sidebar, Select all, and Delete selected. The buttons serve every supported site. Knowing which page is active, the monitor swaps the backend values behind the buttons. ChatGPT values run on the ChatGPT tab. DeepSeek values run on the DeepSeek tab. The buttons stay identical. The monitor controls the conversations directly, with local operations only. Chat management spends no Muse credits. The Chat management section lists the conversations with selection boxes. The section creates a new conversation. The section counts the panel contents. Conversations, projects, and pinned items are distinguished. The section collapses or expands the conversation menu through its top icon. Deleting is a saved template. Identify the chats in the panel. Select the chats to remove. The Delete selected action activates the input interlock by default. The action deletes only the selected conversations with every result registered. The action refreshes the panel. The action releases the interlock. The template covers ChatGPT and DeepSeek. The template extends to the other sites later.
 
 ## NotebookLM integration
 
@@ -382,7 +382,7 @@ flowchart TD
 ```
 
 
-NotebookLM (`notebook.google.com`) joins the monitor as a dedicated tab with its own persistent profile and manual Google login, like the other AI tabs. NotebookLM follows the Camouflage theme: the site's native theme switch is toggled and its color variables are remapped to the Institute tokens, with the watchdog keeping the mode stable and dark as the default. The NotebookLM legal-notice dialog is advanced under the input interlock: the monitor identifies the dialog, marks the dialog checkbox, triggers the continue button, and releases the lock. The Chat management Delete selected template currently covers ChatGPT and DeepSeek. NotebookLM receives the Delete selected template treatment later.
+NotebookLM (`notebook.google.com`) joins the monitor as a dedicated tab with its own persistent profile and manual Google login, like the other AI tabs. NotebookLM follows the Camouflage theme. The site's native theme switch is toggled. Its color variables are remapped to the Institute tokens. The watchdog keeps the mode stable and dark as the default. Probable: NotebookLM theme persistence operates within the tested conditions. The NotebookLM legal-notice dialog is advanced under the input interlock. The monitor identifies the dialog. The monitor marks the dialog checkbox. The monitor triggers the continue button. The monitor releases the lock. The Chat management Delete selected template currently covers ChatGPT and DeepSeek. NotebookLM receives the Delete selected template treatment later.
 
 ## Architecture
 
@@ -400,20 +400,20 @@ flowchart TD
 ```
 
 
-- Operator-PC access runs through the private Tailscale network: the local agent connector listens on the tailnet and authenticates with its installation token, stored only on the operator PC with restricted file permissions. The token value is never published or stored in this repository.
+- CTI access runs through the private Tailscale network. The local agent connector listens on the tailnet. The connector authenticates with its installation token. The token is stored only on the operator PC with restricted file permissions. The token value is never published or stored in the institute-commander-elite repository.
 - The existing Muse monitor and the earlier ChatGPT companion work are unified in Institute Commander Elite, with all AI tabs and controls inside one application.
-- The final application form follows the company Machinery blank template in Rust/Tauri, with the monitor, relay, and memory behavior proven in the Electron test harness. WhatsApp is different in the final form: Illuminati Chat Leads AI (`whatsapp-chat-leads-ai`) is downloaded and installed as a module inside the A Elite Estrangeira Institute platform, running locally in the background with its Elixir/OTP backend and WhatsApp gateway as the company's own local AI layer — not through the Electron test harness bridge. On the Institute platform, the only release is `a-elite-estrangeira-institute`: the Institute holds the one executable and the one update feed, and modules load inside the Institute platform. This module repository publishes its own single signed release for the desktop shell.
+- The final application form follows the company Machinery blank template in Rust/Tauri, with the monitor, relay, and memory behavior proven in the Electron test harness. WhatsApp is different in the final form. Illuminati Chat Leads AI (`whatsapp-chat-leads-ai`) is downloaded and installed as a module inside the A Elite Estrangeira Institute platform. The module runs locally in the background with its Elixir/OTP backend and WhatsApp gateway as the company's own local AI layer. The module does not run through the Electron test harness bridge. On the Institute platform, the only release is `a-elite-estrangeira-institute`. The Institute holds the one executable and the one update feed. Modules load inside the Institute platform. The institute-commander-elite repository publishes its own single signed release for the desktop shell.
 
 ## Where this work starts and where the Zimbra model is used
 
-The history starts on the operator Desktop with **Hostinger Simulator**. Hostinger Simulator installs the Muse agent on the operator PC: the agent token and configuration live only on that PC, the token value is never published, and a fresh install rotates the token. The simulator is the starting point for the local control work: the agent connection, the terminal bridge, and the first operator-PC automations all begin there.
+The history starts on CTI (DESKTOP-5LF88FE) with **Hostinger Simulator**. Hostinger Simulator installs the Muse agent on the operator PC. The agent token and configuration live only on the operator PC. The token value is never published. A fresh install rotates the token. The simulator is the starting point for the local control work: the agent connection, the terminal bridge, and the first operator-PC automations all begin there.
 
 From the Hostinger Simulator starting point the work splits into three connected surfaces:
 
-- **Hostinger Simulator** — the origin of the Muse agent token and the local control bridge on the operator PC.
+- **Hostinger Simulator** — the origin of the Muse agent token and the local control bridge on CTI (DESKTOP-5LF88FE).
 - **GPT Commander** — the companion that connects the operator, the ChatGPT interface, and the controlled tool catalog, with delivery only after explicit approval. ChatGPT acts as the approving AI in the checkpoint workflow.
-- **Muse Electron Monitor** (`muse-electron-monitor`) — the Electron test harness on the operator Desktop. The monitor runs the AI tabs, the response spy, the relay, the metrics, the memory, the WhatsApp forwarding, the input interlock, the guided tests, and the checkpoint management.
-- **Institute Commander Elite** — this repository and the final Rust/Tauri form. Institute Commander Elite unifies the monitor and the companion work into one command application on the Machinery blank template, with the Institute platform as the single installed shell.
+- **Muse Electron Monitor** (`muse-electron-monitor`) — the Electron test harness on the CTI notebook. The monitor runs the AI tabs, the response spy, and the relay. The monitor runs the metrics, the memory, and the WhatsApp forwarding. The monitor runs the input interlock, the guided tests, and the checkpoint management.
+- **Institute Commander Elite** — the institute-commander-elite repository and the final Rust/Tauri form. Institute Commander Elite unifies the monitor and the companion work into one command application. The application uses the Machinery blank template. The Institute platform is the single installed shell.
 
 ```mermaid
 flowchart TD
@@ -429,11 +429,11 @@ flowchart TD
 
 The Zimbra operating model is the shared ticket discipline across the surfaces listed below:
 
-- **Muse Electron Monitor** — the guided test template and the guided conversation use Platform Ticket 003, priority 3 URGENT, the `[TICKET]` continue marker, and the official stop markers `[INVALID_REQUEST]`, `[SCHEDULED_MAINTENANCE]`, and `[EMERGENCY_MAINTENANCE]`, each explained in plain language.
-- **Checkpoint cycle** — every checkpoint is a ticket with an alphanumeric ID and a priority; the response is the ticket creation plus the ticket number returned, and the number is cited in every following message, including the WhatsApp summary.
-- **GPT Commander** — the approval step follows the same ticket rule: a checkpoint decision is presented with its ticket number, ChatGPT approves or rejects by marker, and both sides confirm the same ticket state before the next checkpoint.
+- **Muse Electron Monitor** — the guided test template and the guided conversation use platform-blank-template Platform Ticket 003, priority 3 URGENT. The guided test is a test, not production installation verification. The `[TICKET]` continue marker drives the guided conversation. The official stop markers are `[INVALID_REQUEST]`, `[SCHEDULED_MAINTENANCE]`, and `[EMERGENCY_MAINTENANCE]`. Each stop marker is explained in plain language.
+- **Checkpoint cycle** — every checkpoint is a ticket with an alphanumeric ID and a priority. The response is the ticket creation plus the ticket number returned. The number is cited in every following message, including the WhatsApp summary.
+- **GPT Commander** — the approval step follows the same ticket rule. A checkpoint decision is presented with its ticket number. ChatGPT approves or rejects by marker. Both sides confirm the same ticket state before the next checkpoint.
 - **platform-blank-template** — the production trajectory runs as Platform Ticket 001 through Platform Ticket 011, with the same ticket ID, priority, response, maintenance, and backup rules.
-- **institute-commander-elite** — the production trajectory of this repository runs as Platform Ticket 001 through Platform Ticket 014, with the same ticket ID, priority, response, maintenance, and backup rules.
+- **institute-commander-elite** — the production trajectory of institute-commander-elite runs as Platform Ticket 001 through Platform Ticket 014, with the same ticket ID, priority, response, maintenance, and backup rules.
 
 ```mermaid
 flowchart LR
@@ -453,26 +453,26 @@ flowchart LR
 
 ## Operating model
 
-Work in this repository runs on tickets, under the operating model of `platform-blank-template`. Every step is a ticket with an ID and a priority — 1 EMERGENCY, 2 IMMEDIATE, 3 URGENT, 4 ROUTINE, 5 SCHEDULE. A response means the ticket is created and the ticket number is returned, and the ticket number is cited in every following communication: commits, releases, and status reports. Maintenance is scheduled with prior notice and never runs automatically. Security and integrity maintenance travels on its own tickets, separate from feature changes. A daily off-site backup protects the repository state.
+Work in institute-commander-elite runs on tickets, under the operating model of `platform-blank-template`. Every step is a ticket with an ID and a priority — 1 EMERGENCY, 2 IMMEDIATE, 3 URGENT, 4 ROUTINE, 5 SCHEDULE. A response means the ticket is created and the ticket number is returned. The ticket number is cited in every following communication: commits, releases, and status reports. Maintenance is scheduled with prior notice and never runs automatically. Security and integrity maintenance travels on its own tickets, separate from feature changes. A daily off-site backup is the policy for the repository state. A ticket closes only with evidence.
 
-Tickets in this repository are named **Platform Ticket 001**, **Platform Ticket 002**, and so on, with complete words in every identifier. Ticket numbers are always cited together with the repository they belong to. The model is compatible with the Commander from the start: tickets use the checkpoint cycle fields the Commander displays — ticket ID, priority, recognized processes, and modifications — so a ticket from this repository loads into the Commander's checkpoint cycle details without conversion. The interlock carries the semantics of the Commander's input interlock: inputs locked during an active workflow, unlocked only for the program's own fill and send, released when the workflow completes, is stopped, or is disarmed. Ticket decisions use the approval markers the Commander already processes, and ticket summaries keep the short form the Commander forwards, so status from this repository reaches the operator through the channel used by every other checkpoint.
+Tickets in institute-commander-elite are named **Platform Ticket 001**, **Platform Ticket 002**, and so on, with complete words in every identifier. Ticket numbers are always cited together with the repository they belong to, with the complete ticket identifier, priority, and status. The model is compatible with the Commander from the start. Tickets use the checkpoint cycle fields the Commander displays: ticket ID, priority, recognized processes, and modifications. Probable: a ticket from institute-commander-elite loads into the Commander's checkpoint cycle details without conversion. End-to-end validation is pending. The interlock carries the semantics of the Commander's input interlock. Inputs stay locked during an active workflow. Inputs unlock only for the program's own fill and send. Inputs release when the workflow completes, is stopped, or is disarmed. Ticket decisions use the approval markers the Commander already processes. Ticket summaries keep the short form the Commander forwards. Probable: the shared formats support checkpoint interoperability. Status from institute-commander-elite reaches the operator through the channel used by every other checkpoint.
 
 ## Trajectory to production
 
-- Platform Ticket 001 — Single-commit v1.0.2 release publish (priority 4 ROUTINE) — done: published as single root commit `99df582`, sole v1.0.2 release with the v1.0.2 update feed (setup 9,454,554 B plus signature); tree 525 files, v1.0.2 in 4 files, no 1.2.3 material. No further release changes while testing continues in Electron. Release checks to be watched.
-- Platform Ticket 002 — Continuous integration green on main (priority 3 URGENT) — open: 11 checks on the new main (commit `99df582`): 2 success, 2 skipped, 7 failure. Security passed twice; authorization, both platform jobs (ubuntu-22.04, windows-latest, in candidate and release), and dependencies failed. Dependencies flipped from the one success on Dec 1 to failure now. The failing step is read from the run log before any edit.
-- Platform Ticket 003 — On-PC install proof of v1.0.2 with auto-update from installed 1.0.1 (priority 3 URGENT) — open: the 1.0.0 to 1.0.1 auto-update is proven on the operator notebook. The 1.0.2 install and update proof on the operator notebook is still pending.
-- Platform Ticket 004 — ChatGPT device-choice follow-up, named device captured (priority 3 URGENT) — open: the read-only approver is proven (question sent 1:45:57, 267 characters in 30,493 ms, nothing executed on either device). The captured reply did not name a recommended device. The follow-up send failed in the monitor with `send_not_found` and the Windows agent connection dropped.
-- Platform Ticket 005 — Multi-AI relay completion, 3v3 then all-team (priority 4 ROUTINE) — in progress: best run reached 11 of 12 hops; the relay was reset by the 2026-12-01 memory deploy and has not been re-seeded since; Grok stays disabled on its free-tier limit.
-- Platform Ticket 006 — Checkpoint cycle as a monitor template, one-action runner (priority 4 ROUTINE) — open: the guided test fields, the guided conversation, and checkpoint management are the beginner front; the full cycle runner (ticket, processes, modifications, approval, WhatsApp summary in one action) is not built yet.
-- Platform Ticket 007 — Chat management for Claude, Grok, Gemini, and NotebookLM (priority 4 ROUTINE) — open: the same List chats, New chat, Toggle sidebar, Select all, and Delete selected buttons with per-site backend values; the template covers ChatGPT and DeepSeek today.
-- Platform Ticket 008 — Memory values per AI verified one at a time (priority 4 ROUTINE) — open: Muse counts 50 memory files and the monitor memory is counted; ChatGPT memory is documented as settings, saved memories, and custom instructions; the exact location and count for Claude, DeepSeek, Gemini, Grok, and NotebookLM are still to be verified and recorded in this document.
-- Platform Ticket 009 — Documentation and Institute framing (priority 5 SCHEDULE) — in progress: README, About, and topics are done through this revision; per-surface run instructions and the Institute module list are kept in sync.
+- Platform Ticket 001 — Single-commit v1.0.2 release publish (priority 4 ROUTINE) — done. The publish is a single root commit `99df582`. The release is the sole v1.0.2 release with the v1.0.2 update feed. The setup is 9,454,554 B plus signature. The tree holds 525 files. The version v1.0.2 appears in 4 files. No 1.2.3 material is present. No further release changes occur while testing continues in Electron. Release checks are to be watched.
+- Platform Ticket 002 — Continuous integration green on main (priority 3 URGENT) — open. 11 checks ran on the new main (commit `99df582`). 2 checks succeeded. 2 checks were skipped. 7 checks failed. Security passed twice. Authorization failed. Both platform jobs failed (ubuntu-22.04, windows-latest, in candidate and release). Dependencies failed. Dependencies flipped from the one success on Dec 1 to failure now. The failing step is read from the run log before any edit.
+- Platform Ticket 003 — On-PC install proof of v1.0.2 with auto-update from installed 1.0.1 (priority 3 URGENT) — open: the 1.0.0 to 1.0.1 auto-update is proven on the CTI notebook. The 1.0.2 install and update proof on the CTI notebook is still pending.
+- Platform Ticket 004 — ChatGPT device-choice follow-up, named device captured (priority 3 URGENT) — open. The read-only approver is proven. The question was sent at 1:45:57. The reply measured 267 characters in 30,493 ms. Nothing was executed on CTI or IDS. The captured reply did not name a recommended device. The follow-up send failed in the monitor with `send_not_found` and the Windows agent connection dropped.
+- Platform Ticket 005 — Multi-AI relay completion, 3v3 then all-team (priority 4 ROUTINE) — in progress. The maximum recorded run reached 11 of 12 hops. The relay was reset by the 2026-12-01 memory deploy. The relay has not been re-seeded since. Grok stays disabled on its free-tier limit.
+- Platform Ticket 006 — Checkpoint cycle as a monitor template, one-action runner (priority 4 ROUTINE) — open. The guided test fields, the guided conversation, and checkpoint management are the beginner front. The full cycle runner is not built yet. The full cycle runner covers ticket, processes, modifications, approval, and WhatsApp summary in one action.
+- Platform Ticket 007 — Chat management for Claude, Grok, Gemini, and NotebookLM (priority 4 ROUTINE) — open. The same List chats, New chat, Toggle sidebar, Select all, and Delete selected buttons work with per-site backend values. The template covers ChatGPT and DeepSeek today.
+- Platform Ticket 008 — Memory values per AI verified one at a time (priority 4 ROUTINE) — open. Muse counts 50 memory files and the monitor memory is counted. ChatGPT memory is documented as settings, saved memories, and custom instructions. The exact location and count for Claude, DeepSeek, Gemini, Grok, and NotebookLM are still to be verified and recorded in the Institute Commander Elite README.
+- Platform Ticket 009 — Documentation and Institute framing (priority 5 SCHEDULE) — in progress: README, About, and topics are done through revision b0da97f; per-surface run instructions and the Institute module list are kept in sync.
 - Platform Ticket 010 — Oracle AI Database formatting and linkage (priority 5 SCHEDULE) — open: the database must be formatted first; only then does the project connect, on an Elixir base with minimum JavaScript, holding ticket-by-ticket evolution records.
-- Platform Ticket 011 — Illuminati hardening plan (priority 5 SCHEDULE) — open: secrecy and information control in health responses and denied-request logs, an extra gate layer rejecting unexpected headers, SHA-256 checksum verification of release artifacts, a secret-pattern scan in the audit workflow, and a backend startup self-check refusing unsafe bind and port configuration; presented, awaiting the operator's word.
-- Platform Ticket 012 — Spoken language support (priority 5 SCHEDULE) — open: the specification is published in `platform-blank-template` (Platform Ticket 011); the implementation in institute-commander-elite follows the specification — local data records per language, offline fuzzy search, SVG assets, a voice-coverage field, and locale wiring.
+- Platform Ticket 011 — Illuminati hardening plan (priority 5 SCHEDULE) — open. The plan covers secrecy and information control in health responses and denied-request logs. The plan adds an extra gate layer rejecting unexpected headers. The plan adds SHA-256 checksum verification of release artifacts. The plan adds a secret-pattern scan in the audit workflow. The plan adds a backend startup self-check refusing unsafe bind and port configuration. The plan is presented, awaiting the operator's word.
+- Platform Ticket 012 — Spoken language support (priority 5 SCHEDULE) — open. The specification is published in `platform-blank-template` (Platform Ticket 011). The implementation in institute-commander-elite follows the specification. The implementation covers local data records per language, offline fuzzy search, SVG assets, a voice-coverage field, and locale wiring.
 - Platform Ticket 013 — Maintenance model (priority 5 SCHEDULE) — open: scheduled maintenance windows announced in advance, daily off-site backup, and security maintenance separated from feature work.
-- Platform Ticket 014 — Production declaration (priority 5 SCHEDULE): the repository is declared production-ready when Platform Ticket 001 and Platform Ticket 002 are closed, Platform Ticket 003 is proven on the operator notebook, Platform Ticket 005 completes both relay modes, and the checkpoint template (Platform Ticket 006) runs end to end.
+- Platform Ticket 014 — Production declaration (priority 5 SCHEDULE) — open. The repository is declared production-ready when the dependencies meet their conditions. The dependencies are in institute-commander-elite. Institute-commander-elite Platform Ticket 001 is priority 4 ROUTINE, done. Institute-commander-elite Platform Ticket 002 is priority 3 URGENT, open. Institute-commander-elite Platform Ticket 003 is priority 3 URGENT, open. Institute-commander-elite Platform Ticket 005 is priority 4 ROUTINE, in progress. Institute-commander-elite Platform Ticket 006 is priority 4 ROUTINE, open. The declaration requires four conditions. Platform Ticket 001 and Platform Ticket 002 are closed. Platform Ticket 003 is proven on the CTI notebook. Platform Ticket 005 completes both relay modes. Platform Ticket 006 runs end to end.
 
 ## Tools inventory — where we are and where we are going
 
@@ -480,7 +480,7 @@ One application is the destination. Today the tools are scattered across four su
 
 | Surface | Tools counted | Evidence | Status |
 | --- | --- | --- | --- |
-| Hostinger Simulator — Windows agent | 25 tools | Agent v0.3.2 on the tailnet, port 8741, token stored only on the operator PC and rotated on every install | Count verified; the 25 tool names are not enumerated in this document yet — capture them from the agent's own tool list before merging |
+| Hostinger Simulator — Windows agent | 25 tools | Agent v0.3.2 on CTI (DESKTOP-5LF88FE), Device ID 985a20a5-5ab3-4c18-a705-e3b0eea81ca8, on the tailnet, port 8741, token stored only on the operator PC; rotation on every install is the stated rule | Count verified; the 25 tool names are not enumerated in the Institute Commander Elite README yet — capture them from the agent's own tool list before merging |
 | GPT Commander companion | 127-tool catalog (2026-11-29) | Availability does not equal authorization; Groq gives structured consultative decisions and delivery sends only with explicit approval | Catalog total reported; the full name list is not enumerated here yet |
 | GPT Commander MCP server | 6 tools | `list_tabs`, `navigate`, `new_tab`, `select_tab`, `read_page`, `recent_events` — negotiation proven on the VM copy (2026-11-20) | Verified |
 | Desktop Commander MCP through ChatGPT | 33 tools displayed, 28 names recovered | ChatGPT consulted only the device registry on 2026-12-02; ChatGPT executed no command and accessed no file; the effective routing was not verified | Gap: items 3.29–3.33 were not recovered — ask ChatGPT in a fresh chat for only items 3.29–3.33, never invent them |
@@ -499,7 +499,7 @@ stopPingpong, tab, themeProbe, toggleSidebar, unlock,
 useConversationTemplate
 ```
 
-The 46 actions group as: cycle control (arm, disarm, lock, unlock, seed, relay, fill, send, stop, reset, checkpoint, inspect), guided tests (preset003, preset004, askAiFill, prepareLimited, startLimited, finishLimited, useConversationTemplate, startPingpong, stopPingpong), checkpoints (listCheckpoints, saveCheckpoint, newCheckpoint, loadCheckpoint, deleteCheckpoints), chats (listChats, deleteChats, deleteChatsUi, newChat, chatInventory, toggleSidebar), navigation (tab, panelTab, advanceDialog, clickText, clear, reload, home), theme (camouflage, cssVars, themeProbe, camoDark, camoLight, camoOff), and clipboard (copy, paste, selectAll).
+The 46 actions group into seven functional categories. Cycle control: arm, disarm, lock, unlock, seed, relay, fill, send, stop, reset, checkpoint, inspect. Guided tests: askAiFill, prepareLimited, startLimited, finishLimited, useConversationTemplate, startPingpong, stopPingpong. Checkpoints: listCheckpoints, saveCheckpoint, newCheckpoint, loadCheckpoint, deleteCheckpoints. Chats: listChats, deleteChats, deleteChatsUi, newChat, chatInventory, toggleSidebar. Navigation: tab, panelTab, advanceDialog, clickText, clear, reload, home. Theme: camouflage, cssVars, themeProbe, camoDark, camoLight, camoOff. Clipboard: copy, paste, selectAll.
 
 ```mermaid
 flowchart TD
@@ -519,7 +519,7 @@ flowchart TD
 
 The merge rule: a tool enters the single application only after its name, its surface, and its evidence are recorded in the inventory. A reported total is never expanded into invented names, and a missing name stays missing until the owning surface returns the missing name.
 
-Inventory updated 2026-12-03: the 2026-12-03 revision adds the Hostinger Simulator origin, the Zimbra usage map, and the full tools inventory for the single-application merge. A later revision on the same day adds the operating model and the Platform Ticket 001–014 trajectory to production.
+Inventory updated 2026-12-03: the 2026-12-03 revision adds the Hostinger Simulator origin, the Zimbra usage map, and the full tools inventory for the single-application merge. A later revision on the same day adds the operating model and the Platform Ticket 001–014 trajectory to production, under institute-commander-elite Platform Ticket 009.
 
 ## Memory in sync — one personalized memory across all AIs
 
@@ -527,12 +527,12 @@ The goal: every AI works from the same memory. Everything is personalized the sa
 
 Today the sync is not automatic. Each AI keeps its own memory in its own place. The places are different:
 
-- **Muse** — memory lives in files: `MEMORY.md`, daily notes, people and group pages, and the memory bank. Counted locally: **50 memory files**. Probable (75% ±12%): Muse memory is the richest memory in the system. Basis: 50 memory files counted locally, against the monitor's 200 interactions and ChatGPT's settings. Muse memory is the reference the other AIs are aligned to.
+- **Muse** — memory lives in files: `MEMORY.md`, daily notes, people and group pages, and the memory bank. Counted locally: **50 memory files**. Muse has 50 recorded memory files. File count alone does not establish superior memory quality; comparative retrieval accuracy remains unmeasured. Muse memory is the reference the other AIs are aligned to.
 - **Muse Electron Monitor** — memory lives beside the app in `monitor-memory.json`: session count, the last 200 interactions with delivery results, and a pending queue that resends failed WhatsApp forwards on the next start. The monitor also keeps sent-message hashes, disabled sites, saved checkpoints, and the conversation name in local storage.
 - **ChatGPT** — memory lives in its own settings: saved memories and custom instructions. ChatGPT memory is set inside ChatGPT, not by the monitor. ChatGPT memory is not synced automatically.
-- **Claude, DeepSeek, Gemini, Grok, NotebookLM** — each keeps its own memory in its own place (projects, account settings, saved information, chat history, per-notebook notes). The exact location and count for each one is still to be verified and recorded in this document — the correct values come next, one AI at a time.
+- **Claude, DeepSeek, Gemini, Grok, NotebookLM** — each keeps its own memory in its own place. The places are projects, account settings, saved information, chat history, and per-notebook notes. The exact location and count for each one is still to be verified and recorded in the Institute Commander Elite README. The correct values come next, one AI at a time.
 
-What keeps the AIs in sync today is the monitor as a bridge. The ticket number, the markers, the checkpoint snapshots, and the WhatsApp summaries carry the same state to every AI. The operator re-enters the context on each tab. The ticket number cited in every message ties the conversations together.
+What carries state between the AIs today is the monitor as a bridge. Probable: the monitor preserves checkpoint-state consistency through documented context transfers, without establishing complete memory synchronization. The ticket number, the markers, the checkpoint snapshots, and the WhatsApp summaries carry the same state to every AI. The operator re-enters the context on each tab. The ticket number cited in every message ties the conversations together.
 
 ```mermaid
 flowchart TD
@@ -547,19 +547,19 @@ flowchart TD
     F --> G["Every AI personalized the same way"]
 ```
 
-The destination is one shared memory inside Institute Commander Elite. The shared memory is stored in the Oracle AI Database once the database is formatted. One adapter per AI writes the AI's own memory in the AI's own place. Until then, no AI is claimed to be in sync unless the ticket, the marker, and the summary prove the sync.
+The destination is one shared memory inside Institute Commander Elite. The shared memory is stored in the Oracle AI Database once the database is formatted. One adapter per AI writes the AI's own memory in the AI's own place. Until then, no AI is claimed to be in sync. A ticket, a marker, and a summary demonstrate checkpoint consistency, not complete memory equivalence.
 
-## Virtual operator and the second notebook — interlocked, only when ready
+## Virtual operator and the second notebook (desktop-94hbfhh) — interlocked, only when ready
 
-Everything in this document is interconnected later for one reason: the virtual operator. The virtual operator is a real clone of the operator position. The virtual operator runs the ticket model, the memory, the tools, and the approval gate on more than one machine. The machines are interlocked so no machine acts alone.
+Everything in Institute Commander Elite is interconnected later for one reason: the virtual operator. The virtual operator is a real clone of the operator position. The virtual operator will run the ticket model, the memory, the tools, and the approval gate on more than one machine. The design interlocks the machines so no machine acts alone.
 
-The second notebook stays off until the ready gate is passed: the single application, the shared memory, the ticket model, and the tool registry. Only after the ready gate is passed does the second notebook stay on, working interlocked with the CTI notebook and IDS. When the second notebook powers on, the second notebook's future triggers run through the ticket gate, the approval gate, and the interlock — ticket first, approval before delivery, interlock on while a workflow runs.
+desktop-94hbfhh stays off until the ready gate is passed: the single application, the shared memory, the ticket model, and the tool registry. Only after the ready gate is passed does desktop-94hbfhh stay on, working interlocked with the CTI notebook and IDS. When desktop-94hbfhh powers on, its future triggers run through the ticket gate, the approval gate, and the interlock. Ticket comes first. Approval comes before delivery. The interlock stays on while a workflow runs.
 
-There are two notebooks, not three:
+There are two notebooks, not three. The operational inventory holds three distinct device identities:
 
 - **CTI notebook (DESKTOP-5LF88FE)** — the main machine. The operator position today: the monitor, the agent, and the WhatsApp bridge.
-- **IDS (DESKTOP-1SNVJU0)** — the second device on the private network, already connected.
-- **Second notebook (desktop-94hbfhh)** — the other notebook. The second notebook's agent has never been verified on desktop-94hbfhh yet, so the second notebook stays off until the ready gate is passed; then the second notebook joins the interlock and stays on.
+- **IDS (DESKTOP-1SNVJU0)** — the second device on the private network, connected during the 2026-12-02 recognition test.
+- **Second notebook (desktop-94hbfhh)** — the other notebook. The second notebook's agent has never been verified on desktop-94hbfhh. The second notebook stays off until the ready gate is passed. Then the second notebook joins the interlock and stays on.
 
 ```mermaid
 flowchart TD
@@ -574,28 +574,28 @@ flowchart TD
     D --> H["Power on - future triggers run through the same gates"]
 ```
 
-## ChatGPT device choice — real test proof
+## ChatGPT device choice — CTI and IDS inventory consultation
 
-This section is the proof of how the ChatGPT connection works. The proof was tested through the Muse Monitor on the ChatGPT tab.
+The ChatGPT device choice section is the proof of how the ChatGPT connection works. The proof was tested through the Muse Monitor on the ChatGPT tab.
 
-The test: the monitor asked ChatGPT which computer to interact with — CTI (DESKTOP-5LF88FE) or IDS (DESKTOP-1SNVJU0) — and to list each connected device with its online status and agent version, and which MCP tools are available on each.
+The test was a recorded, read-only device-inventory consultation. The monitor asked ChatGPT which computer to interact with: CTI (DESKTOP-5LF88FE) or IDS (DESKTOP-1SNVJU0). ChatGPT was asked to list each connected device with its online status and agent version. ChatGPT was asked to list which MCP tools are available on each device.
 
 - The question was sent at 1:45:57.
 - ChatGPT generated for 28,908 ms.
 - The monitor detected the reply at 1:46:27: 267 characters, response time 30,493 ms.
 - ChatGPT confirmed only the device inventory and the exposed tool catalog were inspected.
-- No command, script, process, file change, or configuration change was executed on either device.
+- No command, script, process, file change, or configuration change was executed on CTI or IDS.
 - The device-specific confirmation protocol remains in effect.
 
-The honest limit: the captured reply did not name a recommended device. The monitor reads the last paragraph of the reply. The recommendation part was not captured. Two later sends to get a one-paragraph recommendation failed in the monitor with `send_not_found`. The Windows agent connection then dropped. The follow-up could not be completed from the monitor at that time.
+The honest limit: the captured reply did not name a recommended device. The monitor reads the last paragraph of the reply. The recommendation part was not captured. Two later sends to get a one-paragraph recommendation failed in the monitor with `send_not_found`. The Windows agent connection then dropped. The follow-up could not be completed from the monitor.
 
-Conclusion: ChatGPT acts as a read-only approver in the ChatGPT connection. ChatGPT inspects the inventory and the tool catalog. ChatGPT executes nothing. ChatGPT waits for a device-specific confirmation before any action. The choice of computer stays with the operator until ChatGPT returns a named recommendation in a captured reply.
+Conclusion: ChatGPT acts as a read-only approver in the ChatGPT connection. ChatGPT inspects the inventory and the tool catalog. In the recorded test, ChatGPT executed nothing. ChatGPT waits for a device-specific confirmation before any action. The choice of computer stays with the operator until ChatGPT returns a named recommendation in a captured reply.
 
-The second notebook stays off. The second notebook is documented in this section only to complete the picture. The second notebook joins the interlock only after the ready gate is passed: single application, shared memory, ticket model, and tool registry.
+desktop-94hbfhh stays off. The second notebook is documented in the ChatGPT device choice section only to complete the picture. The second notebook joins the interlock only after the ready gate is passed: single application, shared memory, ticket model, and tool registry.
 
 ## Project location
 
-The Electron test harness lives on the operator Desktop as `muse-electron-monitor`. The shipped Rust/Tauri application lives in this repository.
+The Electron test harness lives on the CTI notebook Desktop as `muse-electron-monitor`. The shipped Rust/Tauri application lives in the institute-commander-elite repository.
 
 <!-- MONITOR_TESTS_START -->
 ## Monitor tests before the Rust/Tauri move
@@ -623,8 +623,8 @@ The Electron monitor remains the test bench before the Rust/Tauri implementation
 - A single customizable guided conversation area: the name is editable, the AI follows the active tab, rounds default to 1, and the test template fills the needed values.
 - Panel tabs separating Teste, Conversa, Checkpoints, Chats, and Mais so only one area is visible at a time.
 - Checkpoint management with List checkpoints, Save checkpoint, New checkpoint, Load selected, Select all, and Delete selected.
-- Zimbra operating-model values in the template: Platform Ticket 003, priority 3 URGENT, response defined as ticket creation plus ticket-number return, ticket number cited in subsequent communication, scheduled maintenance notice of 24 hours, emergency maintenance only for security and integrity, nightly incremental backup, weekly full backup kept for 30 days, and daily off-site backup.
-- Official stop markers with beginner explanations: `[INVALID_REQUEST]` means the request is invalid and must include domain, priority, and a detailed explanation; `[SCHEDULED_MAINTENANCE]` means scheduled maintenance with 24-hour notice outside business hours; `[EMERGENCY_MAINTENANCE]` means emergency maintenance only to protect security and integrity.
+- Zimbra operating-model values in the template: platform-blank-template Platform Ticket 003, priority 3 URGENT. The response is ticket creation plus ticket-number return. The ticket number is cited in subsequent communication. Scheduled maintenance requires 24 hours of notice. Maintenance runs outside business hours. No maintenance runs automatically. Emergency maintenance covers security and integrity only. Nightly incremental backup runs every night. Weekly full backup is kept for 30 days. Daily off-site backup runs every day.
+- The official stop markers are explained for beginners. `[INVALID_REQUEST]` means the request is invalid and must include domain, priority, and a detailed explanation. `[SCHEDULED_MAINTENANCE]` means scheduled maintenance with 24-hour notice outside business hours. `[EMERGENCY_MAINTENANCE]` means emergency maintenance only to protect security and integrity.
 - Manual send recovery: Enviar agora clears a stopped state, shows sending feedback, and reports failure in plain language instead of doing nothing silently.
 - Ticket cycle proof: the Muse tab received `ticket` and replied `[TICKET]`.
 
