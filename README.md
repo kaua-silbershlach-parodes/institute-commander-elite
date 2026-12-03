@@ -322,8 +322,6 @@ flowchart TD
 
 ![The company theme Camouflage matches](docs/camouflage-theme-source.png)
 
-Camouflage exists because the company theme already exists. The image shows the A Elite Estrangeira site in dark mode. Every AI tab is remapped to match this theme, so the operator works inside one company theme across all seven tabs.
-
 **Camouflage applied on Muse**
 
 ![Camouflage applied on Muse](docs/camouflage-mode.png)
