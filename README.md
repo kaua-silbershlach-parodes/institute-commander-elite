@@ -307,12 +307,6 @@ Each checkpoint runs as a ticket: an alphanumeric ID, a priority level, and the 
 
 ## Camouflage
 
-**Why Camouflage exists — the company theme**
-
-![The company theme Camouflage matches](docs/camouflage-theme-source.png)
-
-Camouflage exists because the company theme already exists. The image shows the A Elite Estrangeira site in dark mode. Every AI tab is remapped to match this theme, so the operator works inside one company theme across all seven tabs.
-
 ```mermaid
 flowchart TD
     A[Probe native site theme] --> B[Toggle native light or dark mechanism]
@@ -324,6 +318,11 @@ flowchart TD
     F -- No --> G[Verify dark, light, dark across regions]
 ```
 
+**Why Camouflage exists — the company theme**
+
+![The company theme Camouflage matches](docs/camouflage-theme-source.png)
+
+Camouflage exists because the company theme already exists. The image shows the A Elite Estrangeira site in dark mode. Every AI tab is remapped to match this theme, so the operator works inside one company theme across all seven tabs.
 
 **Camouflage applied on Muse**
 
