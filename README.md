@@ -225,7 +225,7 @@ The virtual operator uses the NLP technique families as thinking tools: perceptu
 
 ![Muse Electron Monitor — current private test version](docs/monitor-current-private-test.png)
 
-This image shows the current private test version. The published Rust/Tauri shell (v1.0.1; v1.0.2 verified locally, publish pending under Platform Ticket 001) uses the aeliteestrangeira.com theme already proven in the company template, with the original HTML/CSS preserved and backend-only signed auto-update on startup — no update buttons. The Electron test harness tools proven here — spy, relay, metrics, memory, WhatsApp forwarding, and input interlock — carry over to the Machinery base template form; only the shell changes.
+This image shows the current private test version. The published Rust/Tauri shell (v1.0.2, published under Platform Ticket 001) uses the aeliteestrangeira.com theme already proven in the company template, with the original HTML/CSS preserved and backend-only signed auto-update on startup — no update buttons. The Tauri shell stays as published: no release changes while testing continues in the Electron monitor. The Electron test harness tools proven here — spy, relay, metrics, memory, WhatsApp forwarding, and input interlock — carry over to the Machinery base template form; only the shell changes.
 
 ## Data base: Oracle AI Database and Elixir
 
@@ -428,7 +428,7 @@ Tickets in this repository are named **Platform Ticket 001**, **Platform Ticket 
 
 ## Trajectory to production
 
-- Platform Ticket 001 — Single-commit v1.0.2 release publish (priority 4 ROUTINE) — open: the corrected tree is verified locally (517 files, v1.0.2 in 4 files, no 1.2.3 material, setup 9,454,554 B plus signature); the publish swaps main to one root commit, deletes all releases and tags, and creates the sole v1.0.2 release with its update feed, then the Release checks are watched.
+- Platform Ticket 001 — Single-commit v1.0.2 release publish (priority 4 ROUTINE) — done: published as single root commit `99df582`, sole v1.0.2 release with its update feed (setup 9,454,554 B plus signature); tree 525 files, v1.0.2 in 4 files, no 1.2.3 material. No further release changes while testing continues in Electron. Release checks to be watched.
 - Platform Ticket 002 — Continuous integration green on main (priority 3 URGENT) — open: 4 checks failing (authorization, ubuntu-22.04, windows-latest, security), 1 successful (dependencies), 2 skipped (linux, windows); the failing step is read from the run log before any edit.
 - Platform Ticket 003 — On-PC install proof of v1.0.2 with auto-update from installed 1.0.1 (priority 3 URGENT) — open: the 1.0.0 to 1.0.1 auto-update is proven on the operator notebook; the 1.0.2 install and update proof on that notebook is still pending.
 - Platform Ticket 004 — ChatGPT device-choice follow-up, named device captured (priority 3 URGENT) — open: the read-only approver is proven (question sent 1:45:57, 267 characters in 30,493 ms, nothing executed on either device), but the captured reply did not name a recommended device; the follow-up send failed in the monitor with `send_not_found` and the Windows agent connection dropped.
