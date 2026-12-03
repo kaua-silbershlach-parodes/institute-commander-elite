@@ -210,6 +210,24 @@ $ python engine.py "entrepreneur decision making under uncertainty" --top 3
 
 Inside Institute Commander Elite, the same three engines answer beside the AI tabs. The operator asks once. The writing, library, and mindset modules return ranked, sourced results for the text being composed.
 
+## Technique support from the FBI books
+
+The agents on the FBI machine load technique support from the FBI books for the review method. The three engines still supply the writing, retrieval, and mindset functions. The DIOG does not replace any engine function.
+
+Support is guaranteed, and each technique is available only if the agents hold the book it comes from. A technique whose source book is not held is gated. The gap is named, and the technique is never invented.
+
+The books sit in `C:\Users\FBI\Desktop\FBI`: 4 PDFs, 63,352,628 bytes. One book is readable: DIOG Profiling Rules 2016, 125,721 bytes, 4 pages, 12,660 characters, marked UNCLASSIFIED – FOR OFFICIAL USE ONLY, March 3, 2016. Two books are image scans, and OCR is deferred: Counterterrorism Policy Directive and Policy Guide, 48,401,450 bytes, 76 pages; Guidance on Guardian Assessments 2013, 14,750,449 bytes, 4 pages. The fourth file is a camera budget, not a book, and it is excluded.
+
+8 techniques are ACTIVE from the DIOG: Screen, Correct, Test, Act, Meta Model questions, Anchoring, Calibration, Outcome frame. Screen is domain awareness: "strategic understanding of national security and criminal threats and vulnerabilities that exist in the domain." Tripwires are Anchoring: pre-set triggers for advance warning. The focused-and-narrow rule is Correct. The authorization gates are Act.
+
+6 techniques are LIMITED, each inside a stated limit: Seat (gap recognition only), Perceptual positions (scope shift only), Representational systems (visual only), Future pacing (anticipation only), Logical levels (environment and behavior only), Timeline (trend reading only).
+
+8 techniques are GATED: ProjectorBooth, Rewind, Reframing, Submodalities, Swish, Parts integration, Modelling, Auditory work. The DIOG holds no passage for any of the 8. The cinema mechanism itself is gated: no Rewind, no double dissociation, no soundtrack. The two unread books carry no attributed technique until OCR reads them.
+
+The support file is `agent-technique-support.md`, 8,292 bytes, on the PC at `C:\Users\FBI\Desktop\FBI\`, wired 2026-12-03. The file lists the 8 ACTIVE techniques with DIOG section and quote, the 6 LIMITED techniques with limits, and the 8 GATED techniques with reasons.
+
+The cinema technique is an operator review method over the operator's own work. The technique is never a treatment for a person. The technique is never a trauma cure.
+
 ## Future: thinking in cinema positions
 
 ```mermaid
