@@ -78,7 +78,7 @@ flowchart LR
 - All six tabs are monitored at the same time.
 - Images are forwarded too: images following a finished Muse response are collected, fetched inside the webview session, and sent to the CTI WhatsApp group through the local `/message/send-image` route with the response text as caption. Proven live: `output-image` delivered to the group.
 - Per-site external control: fill, send, clear, and inspect accept a target site, so every AI can be operated through the local control API without switching tabs; each site keeps its own prepared draft and sent-hash state.
-- Multi-AI relay: the AIs play ping-pong among themselves. Two modes exist — `3v3` (Muse, ChatGPT, and Grok alternating against Claude, DeepSeek, and Gemini) and `all` (all six on the same team). A `seed` action sends the standing exact-reply protocol to every enabled site and arms the relay; each `[PING]` output sends the reinforced `pong` to the next site. The 3v3 test is in progress; the all-team test has not run yet.
+- Multi-AI relay: the AIs play ping-pong among themselves. Two modes exist — `3v3` (Muse, ChatGPT, and Grok alternating against Claude, DeepSeek, and Gemini) and `all` (all six on the same team). A `seed` action sends the standing exact-reply protocol to every enabled site and arms the relay; each `[PING]` output sends the reinforced `pong` to the next site. The 3v3 test reached 11 of 12 hops in its best run; the relay was reset by the 2026-12-01 memory deploy and has not been re-seeded since; the all-team test has not run yet.
 - Metrics: every cycle records seed, send, response time, generation time, hop interval, character count, and marker presence per site, plus generating start/end events from the spy, all exposed through `GET /state`.
 - Free-tier limit handling: when a site answers with a rate-limit or free-tier-limit message, the monitor marks that site disabled by itself, records a `site_disabled` metric, and the relay routing and seeding skip it while the other AIs continue. Grok reached its free-plan limit during the relay tests and is temporarily disabled this way.
 - WhatsApp labels identify the source: every forwarded input and output carries its site, time, and URL, so group messages show exactly which AI produced them.
@@ -201,7 +201,8 @@ stateDiagram-v2
     [*] --> Screen
     Screen --> Seat: see the content as it appears
     Seat --> ProjectorBooth: see the operator watching
-    ProjectorBooth --> Correct: watch the reviewing itself
+    ProjectorBooth --> Rewind: movie backwards in colour with circus music
+    Rewind --> Correct: watch the reviewing itself
     Correct --> Act: only after review
     Act --> [*]
 ```
@@ -209,13 +210,24 @@ stateDiagram-v2
 
 This is not architecture. It is how the operator thinks before acting, using the NLP cinema technique inside the work itself: the content passes through every state and is analyzed in each one before any action is taken.
 
+The true form of this technique is the Fast Phobia Cure, the NLP cinema exercise after Richard Bandler (*Using Your Brain — for a Change*). Its presupposition is that the brain learns fast: a phobia proves it, because one event is enough to learn it for a lifetime — and what was learned fast can be unlearned fast. The operator runs the same protocol on its own work:
+
+1. Safe state first: the operator confirms it can change the frame, because the frame was learned quickly.
+2. Cinema seat: the draft or action is placed on a small black-and-white screen, and the operator watches it from the seat.
+3. Projection booth: the operator floats to the booth and watches itself watching the screen — double dissociation, so the frame is felt less intensely and the operator holds all the controls.
+4. Run the movie forward in black and white, from the start to the end where it is safe, then freeze it and let the screen go white.
+5. Float back into the seat, enter the movie, and rewind it in full colour at high speed with loud circus music — the rewind takes about 1.5 seconds. The backwards run with the changed soundtrack breaks the old frame.
+6. Test and calibrate: run the movie again from the start. If it feels the same, repeat the rewind; if it feels different, the frame is broken and the operator corrects, then acts.
+
+This is the operator reviewing its own work — never a treatment for a person. The stuck frame here is the operator's own frame on its draft or action, and the rewind is what breaks it before anything is delivered.
+
 - Screen state: the content is seen as the scene — the text, the site, the output, exactly as it appears.
 - Seat state: the operator sees itself in the seat watching that screen — what it notices, what it misses, what it is about to do.
 - Projector-booth state: the operator sees itself watching itself watch — the whole thinking process becomes visible and can be corrected before acting.
 
 Only after the content has passed through all states does the operator act. Making a site, for example: the site is seen on the screen, then seen again from the seat as the visitor will see it, then the operator watches its own reviewing from the booth — and only then publishes.
 
-A virtual operator runs this on itself, besides the engines: the engines supply evidence and writing, while the virtual operator places its own draft or action on the screen, reviews it from the seat, watches its own reviewing from the booth, corrects itself, and only then acts.
+A virtual operator runs this on itself, besides the engines, in all positions wherever possible: the engines supply evidence and writing, while the virtual operator places its own draft or action on the screen, reviews it from the seat, watches its own reviewing from the booth, rewinds it with circus music, corrects itself, and only then acts. Wherever possible, the virtual operator stands in all positions: Screen, Seat, and ProjectorBooth. The formula is: see the content as it appears, see the operator watching, watch the reviewing itself, correct, and only then act.
 
 When the task is writing, the virtual operator works through the three engines — Intelligence Writing Engine, Biblos Tenebraes Treasure, and bussines-heads-mindset — whose Oracle augmented embedding models improve retrieval performance. When the task is not writing, the same states run against the virtual operator itself and crossed with the project: its own action is checked against its own previous state and against the project it is changing before it proceeds.
 
@@ -429,7 +441,7 @@ Tickets in this repository are named **Platform Ticket 001**, **Platform Ticket 
 ## Trajectory to production
 
 - Platform Ticket 001 — Single-commit v1.0.2 release publish (priority 4 ROUTINE) — done: published as single root commit `99df582`, sole v1.0.2 release with its update feed (setup 9,454,554 B plus signature); tree 525 files, v1.0.2 in 4 files, no 1.2.3 material. No further release changes while testing continues in Electron. Release checks to be watched.
-- Platform Ticket 002 — Continuous integration green on main (priority 3 URGENT) — open: 4 checks failing (authorization, ubuntu-22.04, windows-latest, security), 1 successful (dependencies), 2 skipped (linux, windows); the failing step is read from the run log before any edit.
+- Platform Ticket 002 — Continuous integration green on main (priority 3 URGENT) — open: 11 checks on the new main (commit `99df582`): 2 success, 2 skipped, 7 failure. Security passed twice; authorization, both platform jobs (ubuntu-22.04, windows-latest, in candidate and release), and dependencies failed. Dependencies flipped from the one success on Dec 1 to failure now. The failing step is read from the run log before any edit.
 - Platform Ticket 003 — On-PC install proof of v1.0.2 with auto-update from installed 1.0.1 (priority 3 URGENT) — open: the 1.0.0 to 1.0.1 auto-update is proven on the operator notebook; the 1.0.2 install and update proof on that notebook is still pending.
 - Platform Ticket 004 — ChatGPT device-choice follow-up, named device captured (priority 3 URGENT) — open: the read-only approver is proven (question sent 1:45:57, 267 characters in 30,493 ms, nothing executed on either device), but the captured reply did not name a recommended device; the follow-up send failed in the monitor with `send_not_found` and the Windows agent connection dropped.
 - Platform Ticket 005 — Multi-AI relay completion, 3v3 then all-team (priority 4 ROUTINE) — in progress: best run reached 11 of 12 hops; the relay was reset by the 2026-12-01 memory deploy and has not been re-seeded since; Grok stays disabled on its free-tier limit.
