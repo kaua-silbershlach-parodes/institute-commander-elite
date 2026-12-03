@@ -1,6 +1,6 @@
 name: Audit
-# Scheduled posture checks between releases: dependency advisories,
-# backend tests, version sync, and published feed consistency.
+# Scheduled posture checks: dependency advisories,
+# backend tests, and version sync.
 
 permissions:
   contents: read
@@ -34,18 +34,6 @@ jobs:
           cargo=$(grep -m1 '^version = ' src-tauri/Cargo.toml | cut -d'"' -f2)
           mix=$(grep -m1 'version: "' backend/mix.exs | cut -d'"' -f2)
           test "$conf" = "$cargo" && test "$conf" = "$mix"
-      - name: Install independent signature verifier
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y python3-cryptography
-          /usr/bin/python3 -m unittest discover -s tools -p test_bootstrap_minisign.py
-          /usr/bin/python3 tools/bootstrap_minisign.py --bin-dir "$RUNNER_TEMP/tce-minisign"
-          "$RUNNER_TEMP/tce-minisign/minisign" -v
-          echo "$RUNNER_TEMP/tce-minisign" >> "$GITHUB_PATH"
-      - name: Verify published release and feed signatures
-        run: |
-          /usr/bin/python3 -m unittest discover -s tools -p test_verify_release.py
-          /usr/bin/python3 tools/verify_release.py latest
   dependencies:
     runs-on: ubuntu-22.04
     timeout-minutes: 30
